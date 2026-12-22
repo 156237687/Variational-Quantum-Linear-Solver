@@ -4,6 +4,10 @@ How does the choice of ansatz affect how well a variational quantum linear solve
 
 **Jason Yao and Rory Sorola**, mentored by Haris Ansari. Built for the ThinkingBeyond BeyondQuantum 2025 research program (January to June 2025). The research poster is in the [BeyondQuantum Proceedings 2025](https://thinkingbeyond.education/beyondquantum_proceedings_2025/).
 
+**Contributions:** Jason Yao wrote all of the original project code.
+
+> **Note:** The files here are edited versions of our original 2025 project files, which are in the [BeyondQuantum 2025 repository](https://github.com/ThinkingBeyond/BeyondQuantum2025/tree/main/Rory%20Sorola%20and%20Jason%20Yao). In December 2026, we cleaned up the notebooks and README, corrected the report, and added a summary of the results. The experimental data is unchanged.
+
 **Read the [full report](report/VQLS_Report.pdf)** for the methods and discussion.
 
 ## Key results
@@ -40,12 +44,15 @@ At zero cost, $x(\theta)$ is proportional to the solution. We also extended the 
 
 ## What's here
 
-| File | Contents |
-|---|---|
-| [`vqls_experiment.ipynb`](vqls_experiment.ipynb) | The solver, cost curves for 2 and 4 qubits, 1 to 8 reps, and more general systems |
-| [`vqls_experiment2.ipynb`](vqls_experiment2.ipynb) | 100 trials per ansatz, with and without noise, plus the summary above |
-| [`data/trials.csv`](data/trials.csv) | Results of all 1,000 trials |
-| [`report/VQLS_Report.pdf`](report/VQLS_Report.pdf) | Full project report (13 pages) |
+**The two notebooks**
+
+- **[`1_cost_curves.ipynb`](1_cost_curves.ipynb): how does a single run behave?** Builds the solver and plots cost at every iteration. It compares the ansatze on 2 and 4 qubits, with 1 to 8 reps, and extends the solver to more general systems. *(Originally `vqls_experiment.ipynb`.)*
+- **[`2_repeated_trials.ipynb`](2_repeated_trials.ipynb): how reliable is each ansatz?** Runs the solver 100 times per setup on random 2-qubit systems, with and without noise. It compares only the final fidelity, iterations, and time. *(Originally `vqls_experiment2.ipynb`.)*
+
+**Other files**
+
+- [`data/trials.csv`](data/trials.csv): results of all 1,000 repeated trials
+- [`report/VQLS_Report.pdf`](report/VQLS_Report.pdf): full project report (13 pages)
 
 ## Run it
 
@@ -56,7 +63,7 @@ pip install -r requirements.txt
 jupyter notebook
 ```
 
-`vqls_experiment2.ipynb` loads the saved trials by default, so it runs quickly. Set `RUN_TRIALS = True` to run new ones, which takes hours. The systems are random and unseeded, so new runs will be similar but not identical.
+`2_repeated_trials.ipynb` loads the saved trials by default, so it runs quickly. Set `RUN_TRIALS = True` to run new ones, which takes hours. The systems are random and unseeded, so new runs will be similar but not identical.
 
 ## Limitations
 
