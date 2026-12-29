@@ -1,10 +1,8 @@
-# Comparing Ansatze for the Variational Quantum Linear Solver
+# Comparing Ansätze for the Variational Quantum Linear Solver
  
 Many problems boil down to solving a linear system: solving $Ax=b$. The **variational quantum linear solver (VQLS)** is an algorithm that does by using a quantum circuit and a classical optimizer, working together.
  
 VQLS starts from an adjustable quantum circuit with parameters called an **ansatz**. **This project asks how the choice of ansatz affects how well VQLS performs.** We built VQLS in Qiskit and compared four ansätze across linear system sizes, circuit sizes, and simulated noise.
- 
-**The short answer:** for the small systems tested in our simulations, giving the ansatz enough adjustable parameters generally mattered more than which ansatz we picked.
  
 The group members for this project are **Jason Yao and Rory Sorola**, mentored by Mr. Haris Ansari. Built for the ThinkingBeyond BeyondQuantum 2025 research program (January to June 2025). The research poster is in the [BeyondQuantum Proceedings 2025](https://thinkingbeyond.education/beyondquantum_proceedings_2025/).
  
